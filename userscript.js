@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Unfuck the Internet
 // @namespace    Unfuck the Internet
-// @version      1.0.86
+// @version      1.0.87
 // @description  Fixes annoying things about various websites on the internet
 // @author       Giwayume
 // @match        *://*/*
@@ -569,6 +569,8 @@
     \*---------------*/
 
     else if (domain === 'nhentai.net') {
+        document.cookie = 'age_verified=1; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/; SameSite=Lax';
+        if (document.querySelector('#app > .age-gate')) window.location.reload();
         const styles = addCss('.reader-buttons-right { display: none !important; } html.reader #image-container.fit-both { height: auto !important; } html.reader #image-container.fit-both img { max-height: none; width: 800px; }');
         document.addEventListener('keydown', (e) => {
             if (!window.n) {
